@@ -1,0 +1,41 @@
+<h1>Students</h1>
+
+<form method="GET" action="/students">
+
+<input name="branch" placeholder="Filter by branch">
+<button>Filter</button>
+
+</form>
+
+<br>
+
+<table border="1">
+
+<tr>
+<th>Name</th>
+<th>Branch</th>
+<th>Age</th>
+<th>Action</th>
+</tr>
+
+<% students.forEach(student => { %>
+
+<tr>
+<td><%= student.name %></td>
+<td><%= student.branch %></td>
+<td><%= student.age %></td>
+
+<td>
+<form action="/delete-student/<%= student.id %>" method="POST">
+<button>Delete</button>
+</form>
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+<a href="/">Home</a>
